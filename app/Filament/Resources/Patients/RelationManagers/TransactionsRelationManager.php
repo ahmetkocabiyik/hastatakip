@@ -58,7 +58,11 @@ class TransactionsRelationManager extends RelationManager
                 TextColumn::make('special_material')
                     ->label("Özellikli Malzeme"),
                 TextColumn::make('note')
-                    ->label("Not"),
+                    ->label("Not")
+                    ->formatStateUsing(fn (?string $state): string => nl2br(e($state)))
+                    ->html()
+                    ->wrap()
+                    ->extraAttributes(['style' => 'min-width: 30rem; max-width: 40rem;']),
 
             ])
             ->filters([
