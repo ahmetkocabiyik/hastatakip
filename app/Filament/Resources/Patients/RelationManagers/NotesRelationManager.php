@@ -53,6 +53,10 @@ class NotesRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('note')
                     ->label("Not")
+                    ->formatStateUsing(fn (?string $state): string => nl2br(e($state)))
+                    ->html()
+                    ->wrap()
+                    ->width('40rem')
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->label("Tarih")
