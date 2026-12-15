@@ -33,7 +33,7 @@ class PatientReportController extends Controller
 
     public function epikriz(Request $request, Patient $patient)
     {
-        $patient->load(['sgk', 'city', 'country', 'diagnoses', 'transactions']);
+        $patient->load(['sgk', 'city', 'district', 'country', 'diagnoses', 'transactions']);
 
         $pdf = Pdf::loadView('reports.epikriz', [
             'patient' => $patient,

@@ -28,6 +28,8 @@ class PatientExporter extends Exporter
             ExportColumn::make('birth_date')->label("Doğum Tarihi"),
             ExportColumn::make('registration_date')->label("Kayıt Tarihi"),
             ExportColumn::make('city.name')->label("Şehir"),
+            ExportColumn::make('district.name')->label("İlçe"),
+            ExportColumn::make('address')->label("Adres"),
             ExportColumn::make('country.name')->label("Ülke"),
             ExportColumn::make('phone')->label("Telefon"),
             ExportColumn::make('email')->label("E-Posta"),

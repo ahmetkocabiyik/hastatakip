@@ -40,6 +40,11 @@ class Patient extends Model
         return $this->belongsTo(City::class);
     }
 
+    public function district(): BelongsTo
+    {
+        return $this->belongsTo(District::class);
+    }
+
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);

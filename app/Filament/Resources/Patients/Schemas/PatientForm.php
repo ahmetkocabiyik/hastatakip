@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Patients\Schemas;
 use App\Enums\PatientGender;
 use App\Enums\PatientSource;
 use App\Enums\PatientStatus;
+use App\Models\District;
 use App\Models\Patient;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
@@ -12,7 +13,10 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\ToggleButtons;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Eloquent\Builder;
 
 class PatientForm
 {
@@ -38,12 +42,37 @@ class PatientForm
                 Select::make('city_id')
                     ->label("Şehir")
                     ->default(1)
-                    ->relationship('city', 'name'),
+                    ->relationship('city', 'name', fn (Builder $query) => $query->orderBy('name'))
+                    ->searchable()
+                    ->preload()
+                    ->live()
+                    ->afterStateUpdated(fn (Set $set) => $set('district_id', null)),
+                Select::make('district_id')
+                    ->label("İlçe")
+                    ->relationship('district', 'name', fn (Builder $query, Get $get) => $query
+                        ->where('city_id', $get('city_id'))
+                        ->orderBy('name'))
+                    ->searchable()
+                    ->preload()
+                    ->disabled(fn (Get $get): bool => blank($get('city_id')))
+                    ->createOptionForm([
+                        TextInput::make('name')
+                            ->label("İlçe Adı")
+                            ->required(),
+                    ])
+                    ->createOptionUsing(fn (array $data, Get $get): int => District::create([
+                        'city_id' => $get('city_id'),
+                        'name' => mb_strtoupper(str_replace(['i', 'ı'], ['İ', 'I'], $data['name']), 'UTF-8'),
+                    ])->getKey()),
                 Select::make('country_id')
                     ->label("Ülke")
                     ->default(1)
                     ->required()
                     ->relationship('country', 'name'),
+                Textarea::make('address')
+                    ->label("Adres")
+                    ->rows(2)
+                    ->columnSpanFull(),
                 TextInput::make('phone')
                     ->label("Telefon")
                     ->tel(),

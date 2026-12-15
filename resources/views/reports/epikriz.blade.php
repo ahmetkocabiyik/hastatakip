@@ -75,7 +75,7 @@
             </tr>
             <tr>
                 <td class="label">Adres</td>
-                <td class="val" colspan="3">{{ trim(collect([$patient->city?->name, $patient->country?->name])->filter()->implode(' / ')) ?: '-' }}</td>
+                <td class="val" colspan="3">{{ trim(collect([$patient->address, $patient->district?->name, $patient->city?->name, $patient->country?->name])->filter()->implode(' / ')) ?: '-' }}</td>
             </tr>
         </table>
 

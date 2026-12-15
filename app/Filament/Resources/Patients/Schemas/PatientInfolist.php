@@ -32,6 +32,7 @@ class PatientInfolist
                             ->date(),
                         TextEntry::make('age')->label("Yaş")->badge(),
                         TextEntry::make('city.name')->label("Şehir")->badge(),
+                        TextEntry::make('district.name')->label("İlçe")->badge(),
                         TextEntry::make('country.name')->label("Ülke")->badge(),
                         TextEntry::make('phone')->label("Telefon")->badge()
                             ->color("warning")
@@ -40,6 +41,7 @@ class PatientInfolist
                         TextEntry::make('email')->badge()
                             ->label('Email Adresi'),
                         TextEntry::make('sgk.name')->label("Kurum")->badge(),
+                        TextEntry::make('address')->label("Adres")->badge(),
                         TextEntry::make('source')->label("İletişim")->badge(),
                         TextEntry::make('allergies')->badge()
                             ->label("Alerjiler"),

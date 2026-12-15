@@ -57,6 +57,16 @@ class PatientsTable
                     ->sortable()
                     ->label("Şehir")
                     ->searchable(),
+                TextColumn::make('district.name')
+                    ->sortable()
+                    ->label("İlçe")
+                    ->toggleable()
+                    ->searchable(),
+                TextColumn::make('address')
+                    ->label("Adres")
+                    ->limit(40)
+                    ->toggleable(isToggledHiddenByDefault: true)
+                    ->searchable(),
                 TextColumn::make('country.name')
                     ->sortable()
                     ->label("Ülke")
