@@ -16,6 +16,7 @@ enum PatientSource : string implements HasLabel,HasColor
     case Youtube = "youtube";
     case RecommendPatient= "recommend-patient";
     case Phone= "phone";
+    case MehmetFuzun = "mehmet-fuzun";
 
 
 
@@ -31,6 +32,7 @@ enum PatientSource : string implements HasLabel,HasColor
             self::Youtube => "Youtube",
             self::RecommendPatient => "Hasta Önerisi",
             self::Phone => "Telefon",
+            self::MehmetFuzun => "Prof. Dr. Mehmet FÜZÜN Yönlendirmesi",
 
         };
     }
@@ -47,6 +49,7 @@ enum PatientSource : string implements HasLabel,HasColor
             self::Youtube => 'danger',
             self::RecommendPatient => 'primary',
             self::Phone => 'primary',
+            self::MehmetFuzun => 'warning',
 
         };
     }
